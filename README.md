@@ -69,6 +69,12 @@ El puerto expuesto se controla con la variable de entorno `APP_PORT` (default `8
 APP_PORT=8001 make up
 ```
 
+## Compatibilidad Mac/Linux (permisos de archivos)
+
+El contenedor corre como usuario no-root (`app`, UID/GID configurables por build args, default `1000`). En Mac esto es indistinto — Docker Desktop traduce el ownership al usuario del host sin importar qué UID use el contenedor. En Linux nativo (por ejemplo Ubuntu) sí importa: sin esto, `composer create-project` y el propio contenedor escribirían en `src/` como `root`, y no podrías editar o borrar esos archivos con tu usuario normal sin `sudo`.
+
+`make install` ya pasa tu UID/GID real (`$(id -u)`/`$(id -g)`) tanto a los `docker run` efímeros de Composer como al build de la imagen (`HOST_UID`/`HOST_GID`), así que no hace falta tocar nada a mano — funciona igual en Mac y en Linux.
+
 ## Variante con MySQL + Nginx
 
 Este starter usa SQLite por default para no depender de servicios extra. Si el proyecto necesita MySQL y Nginx, existe (o va a existir) una variante separada del template para eso — no se agrega como opción acá para mantener este starter simple.
