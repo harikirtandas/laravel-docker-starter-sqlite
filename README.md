@@ -1,4 +1,4 @@
-# laravel-docker-starter
+# laravel-docker-starter-sqlite
 
 Plantilla de GitHub para levantar un proyecto Laravel dockerizado desde cero, en cualquier máquina, con un solo comando. Usa PHP 8.4-cli + SQLite, sin servicios extra que instalar ni configurar.
 
