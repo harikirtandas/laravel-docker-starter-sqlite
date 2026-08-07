@@ -14,7 +14,7 @@ No hace falta tener PHP, Composer ni nada más instalado en tu máquina: todo co
 ## Crear un proyecto nuevo desde este template
 
 ```bash
-gh repo create mi-proyecto --template TU_USUARIO/laravel-docker-starter --private --clone
+gh repo create mi-proyecto --template TU_USUARIO/laravel-docker-starter-sqlite --private --clone
 cd mi-proyecto
 make install
 ```
